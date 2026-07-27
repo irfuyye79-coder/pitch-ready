@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PITCH READY — Daftar Peralatan Sepak Bola | Football Equipment List</title>
+
+    <meta name="description" content="PITCH READY: Catalog & Daftar Peralatan Sepak Bola Lengkap (Football Equipment List) dari sepatu, deker, rompi latihan, hingga kit medis.">
+    <meta property="og:title" content="PITCH READY — Daftar Peralatan Sepak Bola | Football Equipment List">
+    <meta property="og:description" content="Katalog dan daftar lengkap peralatan sepak bola & kit medis lapangan. Check the complete football gear list!">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pitch-dark: #0a0f0d;
+            --grass-green: #00ff66;
+            --card-bg: #141c18;
+            --text-light: #f0f5f2;
+            --font-heading: 'Teko', sans-serif;
+            --font-body: 'Work Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--pitch-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* Audio Banner Top Bar */
+        .audio-banner {
+            background: linear-gradient(90deg, #111, var(--card-bg));
+            border-bottom: 2px solid var(--grass-green);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .audio-banner button {
+            background: var(--grass-green);
+            color: var(--pitch-dark);
+            border: none;
+            padding: 8px 18px;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .audio-banner button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 12px var(--grass-green);
+        }
+
+        /* Hero Banner */
+        .hero {
+            position: relative;
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(10,15,13,0.85), rgba(10,15,13,1)), 
+                        url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80') center/cover;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            line-height: 1;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .hero h1 span {
+            color: var(--grass-green);
+        }
+
+        .badge {
+            background: var(--grass-green);
+            color: var(--pitch-dark);
+            font-weight: 800;
+            padding: 4px 12px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        /* Navigasi Filter */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid #283830;
+            color: var(--text-light);
+            padding: 10px 20px;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--grass-green);
+            color: var(--pitch-dark);
+            border-color: var(--grass-green);
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+        }
+
+        /* Dynamic Grid Card */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #22332a;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--grass-green);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.85);
+            color: var(--grass-green);
+            border: 1px solid var(--grass-green);
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 3px;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card-desc {
+            color: #a0b0a8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #1a2820;
+            color: #607068;
+            margin-top: 60px;
+        }
+        /* CSS untuk AI Chatbot Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 2000;
+        }
+
+        .chat-toggle-btn {
+            background: var(--grass-green);
+            color: var(--pitch-dark);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 255, 102, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--grass-green);
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            width: 330px;
+            height: 420px;
+            background: var(--card-bg);
+            border: 2px solid var(--grass-green);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .chat-box.hidden {
+            display: none;
+        }
+
+        .chat-header {
+            background: #0d1410;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #22332a;
+        }
+
+        .chat-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--grass-green);
+            letter-spacing: 1px;
+        }
+
+        .chat-header button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+
+        .ai-msg {
+            background: #1e2b24;
+            color: var(--text-light);
+            align-self: flex-start;
+            border-left: 3px solid var(--grass-green);
+        }
+
+        .user-msg {
+            background: var(--grass-green);
+            color: var(--pitch-dark);
+            align-self: flex-end;
+            font-weight: 600;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            background: #0d1410;
+            border-top: 1px solid #22332a;
+            gap: 8px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: #18241f;
+            border: 1px solid #283830;
+            padding: 8px 12px;
+            color: #fff;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: var(--grass-green);
+            color: var(--pitch-dark);
+            border: none;
+            padding: 8px 14px;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player Header -->
+    <div class="audio-banner">
+        <p>🎵 NOW PLAYING: <strong>Pitch Always - READY</strong></p>
+        <button id="bgmToggle">🔊 PLAY MUSIC</button>
+    </div>
+
+    <!-- Hidden Audio Player -->
+    <audio id="bgmAudio" loop preload="auto">
+        <source src="pitch.mp3" type="audio/mpeg">
+    </audio>
+
+    <header class="hero">
+        <span class="badge">MATCHDAY ESSENTIALS</span>
+        <h1>PITCH READY<span>.</span></h1>
+        <p>Panduan Lengkap Peralatan Sepak Bola & Perawatan Medis Lapangan dari Basic hingga Elite Level.</p>
+    </header>
+
+    <main class="container">
+        <!-- Filter Bar -->
+        <nav class="filter-bar">
+            <button class="filter-btn active" data-category="all">⚡ SEMUA GEAR</button>
+            <button class="filter-btn" data-category="basic">⚽ STRUKTUR DASAR</button>
+            <button class="filter-btn" data-category="advanced">🔥 GEAR PRO & TECH</button>
+            <button class="filter-btn" data-category="medical">🏥 KIT MEDIS & P3K</button>
+            <button class="filter-btn" data-category="training">🏋️ PERALATAN LATIHAN</button>
+        </nav>
+
+        <!-- Dynamic Grid Showcase -->
+        <section class="grid-container" id="equipmentGrid">
+            <!-- Data akan dimuat otomatis oleh JavaScript -->
+        </section>
+    </main>
+    <!-- AI Chatbot Widget -->
+    <div class="chat-widget">
+        <!-- Tombol Buka Chat -->
+        <button id="chatToggleBtn" class="chat-toggle-btn">
+            💬 <span>Ask AI Gear</span>
+        </button>
+
+        <!-- Kotak Obrolan Chatbot -->
+        <div id="chatBox" class="chat-box hidden">
+            <div class="chat-header">
+                <h3>⚽ AI Football Assistant</h3>
+                <button id="closeChatBtn">&times;</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="msg ai-msg">
+                    Halo! Ada yang ingin kamu tanyakan seputar peralatan sepak bola atau kit medis lapangan?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Tanyakan peralatan..." autocomplete="off">
+                <button id="sendBtn">Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PITCH READY HUB — Crafted for Football Enthusiasts</p>
+    </footer>
+
+    <script>
+        // Database Peralatan Langsung di JavaScript
+        const EQUIPMENT_DATA = {
+            basic: [
+                {
+                    name: "Sepatu Bola (FG / AG)",
+                    desc: "Sepatu dengan pul/stud yang dirancang khusus untuk cengkeraman maksimal di lapangan rumput.",
+                    img: "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=500&q=80",
+                    tag: "Wajib"
+                },
+                {
+                    name: "Dekker / Shin Guards",
+                    desc: "Pelindung tulang kering dari benturan dan takling keras pemain lawan.",
+                    img: "dekerbola2.jpg",
+                    tag: "Safety"
+                },
+                {
+                    name: "Kaos Kaki Panjang & Jersey",
+                    desc: "Pakaian breathable menyerap keringat dan menutup rapat shin guard.",
+                    img: "jarseykai.jpg",
+                    tag: "Apparel"
+                },
+                {
+                    name: "Celana Pendek Olahraga (Shorts)",
+                    desc: "Celana ringan berbahan dry-fit yang elastis dan tidak membatasi ruang gerak paha.",
+                    img: "celana.jpg",
+                    tag: "Apparel"
+                },
+                {
+                    name: "Handuk Kecil / Sweat Towel",
+                    desc: "Penyeka keringat di wajah dan leher saat jeda pertandingan agar penglihatan tidak terganggu.",
+                    img: "handuk.jpg",
+                    tag: "Essentials"
+                },
+                {
+                    name: "Tas Duffel / Ransel Khusus Bola",
+                    desc: "Tas berkapasitas besar dengan kompartemen terpisah khusus sepatu kotor dan baju basah.",
+                    img: "tas.jpg",
+                    tag: "Storage"
+                },
+                {
+                    name: "Pakaian Ganti",
+                    desc: "Pakaian bersih untuk ganti setelah selesai bermain guna mencegah masuk angin akibat keringat dingin.",
+                    img: "gantibaju.jpg",
+                    tag: "Recovery"
+                }
+               
+            ],
+            advanced: [
+                {
+                    name: "Grip Socks",
+                    desc: "Kaos kaki anti-slip beralas karet untuk mencegah kaki tergelincir di dalam sepatu.",
+                    img: "gripbola.jpg",
+                    tag: "Performance"
+                },
+                {
+                    name: "GPS Tracker Vest",
+                    desc: "Rompi pintar memantau jarak tempuh, kecepatan sprint, dan heatmap pergerakan.",
+                    img: "gpsbola.jpg",
+                    tag: "Tech Pro"
+                },
+                {
+                    name: "Botol Minum Elektrolit/Air Putih",
+                    desc: "Menjaga hidrasi dan mempercepat pemulihan energi selama pertandigan.",
+                    img: "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=500&q=80",
+                    tag: "Hydration"
+                },
+                {
+                    name: "Recovery Foam Roller",
+                    desc: "Alat pijat otot mandiri pasca pertandingan untuk mengurai ketegangan otot dan mempercepat pemulihan.",
+                    img: "roler.jpg",
+                    tag: "Recovery"
+                },
+                {
+                    name: "Massage Gun (Pistol Pijat)",
+                    desc: "Terapi *percussive* portabel untuk melancarkan sirkulasi darah dan meredakan kram otot sebelum/sesudah main.",
+                    img: "piat.jpg",
+                    tag: "Therapy"
+                },
+                {
+                    name: "Smart Watch / Fitness Band",
+                    desc: "Mengukur detak jantung (*heart rate zone*), kadar oksigen, dan kualitas istirahat atlet.",
+                    img: "https://images.unsplash.com/photo-1510017803434-a899398421b3?w=500&q=80",
+                    tag: "Metrics"
+                },
+                {
+                    name: "Boot Dryer & Deodorizer",
+                    desc: "Pengering sepatu elektrik anti-bakteri agar sepatu bola tidak bau, berjamur, atau cepat rusak.",
+                    img: "gak.jpg",
+                    tag: "Care(opsional)"
+                }
+            ],
+            medical: [
+                {
+                    name: "Ethyl Chloride (Cold Spray)",
+                    desc: "Semprotan es instan untuk meredakan rasa sakit sementara akibat cedera benturan.",
+                    img: "coldspray.jpg",
+                    tag: "First Aid"
+                },
+                {
+                    name: "Kinesiology Tape (K-Tape)",
+                    desc: "Plester elastis penopang otot dan sendi untuk mengurangi risiko kram & terkilir.",
+                    img: "plaster.jpg",
+                    tag: "Support"
+                },
+                {
+                    name: "Perban Elastis & Kasa",
+                    desc: "Peralatan darurat penanganan awal untuk pergelangan kaki terkilir atau luka luar.",
+                    img: "dekerbola2.jpg",
+                    tag: "Emergency"
+                }
+            ],
+            medical: [
+                {
+                    name: "Ethyl Chloride (Cold Spray)",
+                    desc: "Semprotan es instan untuk meredakan rasa sakit sementara akibat cedera benturan.",
+                    img: "coldspray.jpg",
+                    tag: "Emergency"
+                },
+                {
+                    name: "Kinesiology Tape (K-Tape)",
+                    desc: "Plester elastis penopang otot dan sendi untuk mengurangi risiko kram & terkilir.",
+                    img: "plaster.jpg",
+                    tag: "Support"
+                },
+                {
+                    name: "Perban Elastis & Kasa",
+                    desc: "Peralatan darurat penanganan awal untuk pergelangan kaki terkilir atau luka luar.",
+                    img: "casa.jpg",
+                    tag: "Emergency"
+                },
+                {
+                    name: "Ice Bag / Kantong Es Compression",
+                    desc: "Kompres dingin metode R.I.C.E (*Rest, Ice, Compression, Elevation*) untuk meredakan pembengkakan.",
+                    img: "ice.jpg",
+                    tag: "R.I.C.E"
+                },
+                {
+                    name: "Finger & Wrist Tape (Cohesive Bandage)",
+                    desc: "Plester jari dan pergelangan tangan, wajib untuk kiper dan perlindungan benturan tangan.",
+                    img: "ban.jpg",
+                    tag: "Protection"
+                },
+                {
+                    name: "Antiseptik & Cairan Steril (NACL)",
+                    desc: "Pembersih luka lecet akibat gesekan rumput sintetis/lapangan keras sebelum dibalut.",
+                    img: "alco.jpg",
+                    tag: "Hygiene"
+                },
+                {
+                    name: "Oksigen Tabung Portabel (Oxycan)",
+                    desc: "Bantuan nafas darurat saat pemain mengalami sesak nafas atau kelelahan ekstrem (*hypoxia*).",
+                    img: "oksigen.jpg",
+                    tag: "Emergency"
+                }
+            ],
+            training: [
+                {
+                    name: "Agility Ladder (Tangga Kelincahan)",
+                    desc: "Melatih kecepatan kaki (footwork), koordinasi, dan kelincahan refleks di lapangan.",
+                    img: "tangga.jpg",
+                    tag: "Agility"
+                },
+                {
+                    name: "Marker Cone (Mangkuk Latihan)",
+                    desc: "Menandai area drible, rintangan kelincahan, serta pembatas zona taktik latihan.",
+                    img: "cone.jpg",
+                    tag: "Drills"
+                },
+                {
+                    name: "Resistance Band & Parachute",
+                    desc: "Meningkatkan daya ledak akselerasi (explosive speed) dan kekuatan otot kaki.",
+                    img: "parasut.jpg",
+                    tag: "Power"
+                },
+                {
+                    name: "Passing Target Net / Rebounder Net",
+                    desc: "Jaring pantul untuk melatih akurasi *passing*, kontrol bola pertama (*first touch*), dan akurasi *shooting*.",
+                    img: "passig.jpg",
+                    tag: "Control"
+                },
+                {
+                    name: "Mini Hurdle (Rintangan Melompat)",
+                    desc: "Rintangan kecil untuk melatih lompatan pliometrik, *power* tungkai, dan akselerasi saat melompati lawan.",
+                    img: "tiangmini.jpg",
+                    tag: "Plyometrics"
+                },
+                {
+                    name: "Slalom Pole / Tiang Dribble",
+                    desc: "Tiang pancang berdiri untuk latihan *dribbling* kelok-kelok melatih kontrol bola jarak dekat.",
+                    img: "tiangm.jpg",
+                    tag: "Dribbling"
+                },
+                {
+                    name: "Rompi Latihan (Bibs)",
+                    desc: "Rompi tipis beda warna untuk memisahkan tim saat latihan *small-sided game* atau strategi taktik.",
+                    img: "rompi.jpg",
+                    tag: "Teamwork(opsional)"
+                },
+                {
+                    name: "Pompa Bola",
+                    desc: "Memastikan tekanan angin bola ideal (0.6 – 1.1 bar) agar pantulan dan laju bola sempurna.",
+                    img: "pompa.jpg",
+                    tag: "Essentials"
+                }
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderEquipment('all');
+
+            function renderEquipment(category) {
+                const grid = document.getElementById('equipmentGrid');
+                grid.innerHTML = '';
+
+                let itemsToDisplay = [];
+                if (category === 'all') {
+                    Object.values(EQUIPMENT_DATA).forEach(group => {
+                        itemsToDisplay = itemsToDisplay.concat(group);
+                    });
+                } else {
+                    itemsToDisplay = EQUIPMENT_DATA[category] || [];
+                }
+
+                itemsToDisplay.forEach(item => {
+                    const cardHTML = `
+                        <div class="card">
+                            <span class="card-tag">${item.tag}</span>
+                            <img src="${item.img}" alt="${item.name}">
+                            <div class="card-body">
+                                <h3 class="card-title">${item.name}</h3>
+                                <p class="card-desc">${item.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += cardHTML;
+                });
+            }
+
+            // Filter Klik Event
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    const category = e.target.getAttribute('data-category');
+                    renderEquipment(category);
+                });
+            });
+
+            // Audio Controls
+            const bgmAudio = document.getElementById('bgmAudio');
+            const bgmToggle = document.getElementById('bgmToggle');
+            let isPlaying = false;
+
+            bgmToggle.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgmAudio.pause();
+                    bgmToggle.innerText = "🔊 PLAY MUSIC";
+                } else {
+                    bgmAudio.play();
+                    bgmToggle.innerText = "⏸️ PAUSE MUSIC";
+                }
+                isPlaying = !isPlaying;
+            });
+        });
+        
+        // Logika AI Chatbot Assistant
+            const chatToggleBtn = document.getElementById('chatToggleBtn');
+            const closeChatBtn = document.getElementById('closeChatBtn');
+            const chatBox = document.getElementById('chatBox');
+            const sendBtn = document.getElementById('sendBtn');
+            const userInput = document.getElementById('userInput');
+            const chatMessages = document.getElementById('chatMessages');
+
+            // Buka & Tutup Widget Chat
+            chatToggleBtn.addEventListener('click', () => chatBox.classList.toggle('hidden'));
+            closeChatBtn.addEventListener('click', () => chatBox.classList.add('hidden'));
+
+            // Fungsi Kirim Pesan
+            function handleSendMessage() {
+                const text = userInput.value.trim();
+                if (!text) return;
+
+                // Tampilkan pesan pengguna
+                appendMessage(text, 'user-msg');
+                userInput.value = '';
+
+                // AI merespons setelah 500ms
+                setTimeout(() => {
+                    const aiReply = generateAIResponse(text);
+                    appendMessage(aiReply, 'ai-msg');
+                }, 500);
+            }
+
+            sendBtn.addEventListener('click', handleSendMessage);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSendMessage();
+            });
+
+            function appendMessage(text, className) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `msg ${className}`;
+                msgDiv.innerText = text;
+                chatMessages.appendChild(msgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Otak AI SEDERHANA (Jawaban Otomatis Berbasis Kata Kunci)
+            function generateAIResponse(input) {
+                const query = input.toLowerCase();
+
+                if (query.includes('sepatu') || query.includes('boot')) {
+                    return "Untuk sepatu, sesuaikan dengan jenis lapangan! Pilih FG (Firm Ground) untuk rumput alami dan AG (Artificial Grass) untuk rumput sintetis agar tidak mudah cedera.";
+                } else if (query.includes('deker') || query.includes('shin guard')) {
+                    return "Dekker/Shin Guard wajib dipakai untuk melindungi tulang kering dari benturan takling keras. Pasang di dalam kaos kaki sebelum tanding!";
+                } else if (query.includes('grip sock') || query.includes('kaos kaki')) {
+                    return "Grip socks punya alas beralas bintik karet anti-slip. Fungsinya mencegah kaki bergeser di dalam sepatu saat sprint atau manuver mendadak.";
+                } else if (query.includes('cedera') || query.includes('semprot') || query.includes('cold spray')) {
+                    return "Untuk penanganan cepat saat benturan di lapangan, gunakan Ethyl Chloride (Cold Spray) untuk membekukan rasa sakit sementara, lalu gunakan metode R.I.C.E (Rest, Ice, Compress, Elevate).";
+                } else if (query.includes('latihan') || query.includes('drill') || query.includes('cone')) {
+                    return "Untuk latihan kelincahan (agility), peralatan terbaik adalah Agility Ladder, Marker Cone, dan Slalom Pole untuk melatih kontrol drible rapat.";
+                } else if (query.includes('gps') || query.includes('rompi')) {
+                    return "GPS Tracker Vest berfungsi merekam statistik atlet seperti total jarak tempuh, kecepatan sprint maksimal, dan pergerakan (heatmap) di lapangan.";
+                } else {
+                    return "Pertanyaan bagus! Untuk perlengkapan " + input + ", kamu bisa mengecek kategorinya pada menu filter di atas untuk melihat spesifikasi detailnya.";
+                }
+            }
+
+    </script>
+</body>
+</html>
